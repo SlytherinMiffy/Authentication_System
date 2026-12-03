@@ -70,7 +70,7 @@ export default async function PortalPage() {
 							管理者ページ
 						</Heading>
 						<Text color="gray.700" mt="3">
-							adminロールだけがアクセスできる管理領域です。
+							投稿に加え、記事・成果物の削除とアカウントのBANを行えます。
 						</Text>
 						<Link href="/admin">
 							<OutlineButton mt="5">管理者ページへ</OutlineButton>
@@ -86,10 +86,10 @@ export default async function PortalPage() {
 					>
 						<IconSettings size={30} color="#0E416B" />
 						<Heading as="h3" size="md" mt="5">
-							Editor access
+							一般メンバー
 						</Heading>
 						<Text color="gray.700" mt="3">
-							記事の作成・編集に必要なeditor権限が有効です。
+							投稿権限があります。記事の編集は自分の投稿に限られます。
 						</Text>
 					</Box>
 				)}

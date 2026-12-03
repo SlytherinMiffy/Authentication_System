@@ -1,6 +1,7 @@
 import type { PortalRole } from "./auth-config";
 
 export type PortalUser = {
+	banned?: boolean;
 	primaryEmailAddressId?: string | null;
 	emailAddresses: Array<{
 		id: string;
@@ -22,7 +23,7 @@ export type IdentityResult =
 
 export type AuthorizationResult =
 	| { allowed: true; email: string; role: PortalRole }
-	| { allowed: false; reason: IdentityFailure | "invite_required" | "role" };
+	| { allowed: false; reason: IdentityFailure | "invite_required" | "role" | "banned" };
 
 function emailDomain(email: string) {
 	const separator = email.lastIndexOf("@");
@@ -70,6 +71,8 @@ export function authorizePortalUser(
 	user: PortalUser,
 	config: { allowedEmailDomains: string[]; allowedRoles: PortalRole[] },
 ): AuthorizationResult {
+	if (user.banned) return { allowed: false, reason: "banned" };
+
 	const identity = checkSchoolIdentity(user, config.allowedEmailDomains);
 	if (!identity.valid) return { allowed: false, reason: identity.reason };
 

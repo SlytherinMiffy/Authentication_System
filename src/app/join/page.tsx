@@ -36,7 +36,7 @@ export default async function JoinPage() {
 	if (!userId || !sessionId) redirect("/sign-in?redirect_url=/join");
 
 	const user = await currentUser();
-	if (!user) redirect("/access-denied");
+	if (!user || user.banned) redirect("/access-denied");
 
 	const identity = checkSchoolIdentity(
 		user,

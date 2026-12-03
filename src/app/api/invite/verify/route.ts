@@ -75,7 +75,7 @@ async function verifyInvitation(request: Request) {
 	}
 
 	const user = await currentUser();
-	if (!user) return denied();
+	if (!user || user.banned) return denied();
 
 	const config = getAuthConfig();
 	const identity = checkSchoolIdentity(user, config.allowedEmailDomains);
